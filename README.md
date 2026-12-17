@@ -1,49 +1,68 @@
 # Catacomb Raider
 
-An endless-wave survivors-like set in a cursed graveyard. You play the Warden, holding the ossuary while the dead pour in. Your weapons fire on their own; your job is where you stand. Free to play in the browser, desktop and mobile.
+An endless-wave survivors-like set in a cursed graveyard. Pick a raider, walk into the dark, and see how many waves of the dead you can outlast. Your weapons fire on their own; your job is where you stand and when you dash.
 
-![Title screen](docs/title-screen.png)
+Free to play in the browser, on desktop and mobile.
 
-## Play
+**Play:** [mellow-martin.github.io/Catacomb-Raider](https://mellow-martin.github.io/Catacomb-Raider/) · itch.io: _link coming soon_
 
-Open `index.html` in any modern browser. Everything (code, sprites, music) is in that one file, so there's no build step and no install.
+![Title screen](docs/title-screen.jpg)
 
-**Desktop:** point the cursor to move · click (or Space) to dash · Esc to pause
-**Mobile:** drag anywhere to move · tap DASH
+## Controls
 
-## What's in it
+| | Desktop | Mobile |
+|---|---|---|
+| Move | Point the cursor | Drag anywhere |
+| Dash | Click or Space | Tap **DASH** |
+| Pause | Esc | Pause button |
 
-- **Endless waves.** Score is the highest wave you reach. 45-second waves with a short lull between them, and swarm rings and elites mixed in.
-- **Four bosses, every 5 waves:** the Gravekeeper, the Weeping Widow, the Bone Hound Matriarch and the Skeleton King. Past wave 20 the Blood Moon rises: enemy HP, damage and speed climb every wave, and the bosses cycle back stronger with new attacks. Every build eventually falls.
-- **Build your run:** 4 weapons, 8 passives and 4 weapon evolutions, picked from 3 cards on every level-up, elite chest and boss kill. Each boss drops a unique relic.
-- **Meta-progression:** gold carries over between runs into 14 permanent upgrades, and 8 achievements unlock new weapons and passives.
-- **Landscape or portrait:** the view keeps the same play area either way, and the layout switches when a phone rotates.
+Landscape or portrait both work: the play area stays the same and the layout switches when a phone rotates.
 
-![Gameplay](docs/gameplay.png)
+## The game
 
-## Deploy (Cloudflare Pages)
+- **Three raiders.** The Catacomb Raider hits harder (+15% damage), the Grave Warden takes less (+2 armor), the Bone Collector moves faster (+15% speed).
+- **Endless waves.** Your score is the highest wave you reach. Waves run 45 seconds with a short lull between them, with swarm rings and elites mixed in. Elites drop chests with rarer cards.
+- **Four bosses, one every 5 waves:** the Gravekeeper, the Weeping Widow, the Bone Hound Matriarch and the Skeleton King. Each drops a unique relic. Past wave 20 the Blood Moon rises: enemy health, damage and speed climb every wave, and the bosses return stronger with new attacks.
+- **Build your run.** 4 weapons, 8 passives and 4 weapon evolutions, chosen from 3 cards on every level-up, chest and boss kill. Cards roll common, rare, epic or legendary.
+- **Skill tree.** Gold carries over between runs into a 14-node tree of permanent upgrades. Press and hold a node to unlock it.
+- **Achievements.** 8 of them, which unlock new weapons and passives.
 
-1. Push this repo to GitHub.
-2. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, then pick this repo.
-3. Build settings: **Framework preset** None, **Build command** (leave empty), **Build output directory** `/`.
-4. Deploy. Every push to `main` redeploys.
+![Choose your raider](docs/characters.jpg)
+![Gameplay](docs/gameplay.jpg)
+![The Skeleton King](docs/boss.jpg)
 
-GitHub Pages works too: **Settings → Pages → Deploy from a branch → `main` / root**.
+## Running it locally
+
+Open `index.html` in any modern browser. Everything (code, sprites, fonts, music and sound) is inside that one file: no build step, no install, no network needed.
+
+## Deploying
+
+**GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / root.
+
+**itch.io:** zip `index.html` on its own and upload it as an HTML game (see `docs/ITCH.md` for the page settings).
 
 ## Project layout
 
 ```
-index.html          the whole game (HTML, CSS, JS, embedded sprites)
-art/sprites/        cleaned pixel-art sprites (the copies embedded in index.html)
-docs/               screenshots for this README
+index.html          the whole game (HTML, CSS, JS, embedded sprites and fonts)
+art/sprites/        cleaned pixel-art sprite sheets (the copies embedded in index.html)
+art/ui/             card frames, icons, plaques, key art
+docs/               screenshots, social image, itch.io page notes
+licenses/           font licenses
 ```
 
-Sprites are generated with Nano Banana 2.1 via Higgsfield, then downscaled and palette-snapped to the game's pixel grid. Raw generations stay local (`art/gen/`, ignored by git).
+## How the art is made
+
+Sprites and key art start as image generations (Nano Banana via Higgsfield), then get downscaled and snapped to each character's palette on the game's pixel grid. Boss animations come from short image-to-video clips (Seedance via Higgsfield) of each sprite, converted frame by frame back into pixel art in the sprite's own colours. Raw generations stay local in `art/gen/`, which git ignores.
 
 ## Saves
 
-Gold, upgrades, achievements, best wave and settings are kept in the browser's localStorage. A run itself is never saved: dying ends it.
+Gold, skill tree, achievements, best wave and settings live in the browser's localStorage. A run itself is never saved: dying ends it.
 
 ## Dev shortcuts
 
 On the title screen, press `~` (or tap the version number 5 times) to show the playtest buttons. They start at a chosen wave with catch-up level-ups and earn no gold or achievements.
+
+## Credits
+
+Design, art direction and game by Martin Rodriguez. Fonts: [Silkscreen](https://github.com/googlefonts/silkscreen) and [Space Mono](https://github.com/googlefonts/spacemono), both under the SIL Open Font License 1.1 (see `licenses/`).
